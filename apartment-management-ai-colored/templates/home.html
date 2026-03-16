@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="grid2">
+  <section class="card gradient1">
+    <h2>Quick Actions</h2>
+    <div class="quick">
+      <a class="btn" href="{{ url_for('tickets_page') }}">➕ New Ticket</a>
+      <a class="btn" href="{{ url_for('visitors_page') }}">🎫 Visitor Pass</a>
+      <a class="btn" href="{{ url_for('chat_page') }}">💬 Ask the Chatbot</a>
+      <a class="btn" href="{{ url_for('announcements_page') }}">📢 Announcements</a>
+    </div>
+  </section>
+  <section class="card gradient2">
+    <h2>Latest Announcements</h2>
+    <ul class="list">
+      {% for a in anns %}
+      <li><strong>{{ a['title'] }}</strong> — {{ a['body'][:140] }}{% if a['body']|length>140 %}...{% endif %}</li>
+      {% else %}
+      <li>No announcements yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card gradient3">
+    <h2>Recent Tickets</h2>
+    <ul class="list">
+      {% for t in latest_tickets %}
+      <li>#{{ t['id'] }} • {{ t['issue'] }} <span class="badge">{{ t['status'] }}</span></li>
+      {% else %}
+      <li>No tickets yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
